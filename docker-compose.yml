@@ -1,0 +1,33 @@
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: ["--config", "/etc/livekit.yaml"]
+    volumes:
+      - ./config/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+      - "50000-50100:50000-50100/udp"
+
+  api:
+    build: ./app/api
+    env_file:
+      - ./config/app.env
+    volumes:
+      - ./data:/dg/data
+      - ./config:/dg/config
+    ports:
+      - "8000:8000"
+    depends_on:
+      - livekit
+
+  web:
+    build: ./app/web
+    environment:
+      - VITE_API_BASE=http://localhost:8000
+      - VITE_LIVEKIT_URL=ws://localhost:7880
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

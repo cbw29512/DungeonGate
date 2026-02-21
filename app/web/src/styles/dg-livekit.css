@@ -1,0 +1,47 @@
+/* DungeonGate LiveKit card layout overrides
+   Goal: name/top, video/middle, controls/bottom (Discord-style tiles) */
+
+.lk-participant-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+/* Move metadata (name) out of overlay and keep it at the top */
+.lk-participant-metadata {
+  position: static !important;
+  order: 0 !important;
+  padding: 8px 10px !important;
+  background: rgba(0,0,0,0.55) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Ensure the video area grows */
+.lk-participant-video,
+.lk-participant-placeholder,
+.lk-participant-track {
+  order: 1 !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+/* Pin controls to the bottom */
+.lk-participant-controls,
+.lk-participant-controls-container,
+.lk-participant-tile .lk-button-group {
+  order: 2 !important;
+  margin-top: auto !important;
+  padding: 8px 10px !important;
+}
+
+/* Make the name pop */
+.lk-participant-name {
+  font-weight: 800 !important;
+  letter-spacing: 0.2px;
+}
+
+/* Optional: reduce clutter */
+.lk-participant-metadata .lk-connection-quality {
+  display: none !important;
+}

@@ -1,0 +1,1 @@
+# Placeholder for transcription worker deps (we will add faster-whisper + ffmpeg integration next milestone)

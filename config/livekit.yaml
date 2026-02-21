@@ -1,0 +1,15 @@
+port: 7880
+
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  port_range_start: 50000
+  port_range_end: 50100
+
+# Allow DM/Admin to remotely UNMUTE (muting always works).
+# If you don't want remote unmute, set this to false.
+room:
+  enable_remote_unmute: true
+
+keys:
+  dg_6efe9a779f50570f821f1afef53a3c8b: cd40546396f882891c5bd0747f629289aa20e0afc3950c09e9fb07bd1b0dc494

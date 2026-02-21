@@ -1,0 +1,20 @@
+# Secrets / local config
+config/app.env
+config/auth/users.json
+
+# Runtime state
+data/
+
+# OS / tooling
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+*.log# Local secrets
+.env.*
+# Local backups
+*.bak_*
+**/*.bak_*

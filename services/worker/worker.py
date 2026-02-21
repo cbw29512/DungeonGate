@@ -1,0 +1,1 @@
+print('DungeonGate worker placeholder. Next milestone: faster-whisper transcription pipeline.')
