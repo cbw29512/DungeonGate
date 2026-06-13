@@ -492,29 +492,33 @@ async def mute(req: MuteReq, u: UserCtx = Depends(require_role("dm", "admin"))):
 
     api = await lk_room()
     async with api:
-        # Get participant to find mic track SID
-        info = await api.room.get_participant(RoomParticipantIdentity(room=room_name, identity=identity))
-        tracks = getattr(info, "tracks", []) or []
+        try:
+            # Get participant to find mic track SID
+            info = await api.room.get_participant(RoomParticipantIdentity(room=room_name, identity=identity))
+            tracks = getattr(info, "tracks", []) or []
 
-        mic_sid = None
-        for t in tracks:
-            # TrackInfo fields vary; we try common ones safely.
-            ttype = str(getattr(t, "type", "")).lower()
-            source = str(getattr(t, "source", "")).lower()
-            if "audio" in ttype or "microphone" in source:
-                mic_sid = getattr(t, "sid", None)
-                if mic_sid:
-                    break
+            mic_sid = None
+            for t in tracks:
+                # TrackInfo fields vary; we try common ones safely.
+                ttype = str(getattr(t, "type", "")).lower()
+                source = str(getattr(t, "source", "")).lower()
+                if "audio" in ttype or "microphone" in source:
+                    mic_sid = getattr(t, "sid", None)
+                    if mic_sid:
+                        break
 
-        # If we can't detect audio specifically, fall back to first track sid (voice-only publishes mic only).
-        if not mic_sid and tracks:
-            mic_sid = getattr(tracks[0], "sid", None)
+            # If we can't detect audio specifically, fall back to first track sid (voice-only publishes mic only).
+            if not mic_sid and tracks:
+                mic_sid = getattr(tracks[0], "sid", None)
 
-        if not mic_sid:
-            raise HTTPException(status_code=409, detail="No published mic track found for participant")
+            if not mic_sid:
+                raise HTTPException(status_code=409, detail="No published mic track found for participant")
 
-        await api.room.mute_published_track(
-            MuteRoomTrackRequest(room=room_name, identity=identity, track_sid=mic_sid, muted=req.muted)
-        )
+            await api.room.mute_published_track(
+                MuteRoomTrackRequest(room=room_name, identity=identity, track_sid=mic_sid, muted=req.muted)
+            )
+        except Exception as e:
+            # Log the specific error or raise with more contextual information
+            raise HTTPException(status_code=500, detail=f"Error during mute operation: {str(e)}")
 
     return {"ok": True, "muted": req.muted, "participant_id": identity}
